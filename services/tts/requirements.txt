@@ -1,0 +1,33 @@
+
+# FastAPI backend
+fastapi==0.165.0
+uvicorn==0.55.0
+
+# Application configuration
+pydantic==2.14.4
+pydantic-settings==2.16.3
+python-dotenv==1.2.4
+
+# Model management and inference
+huggingface_hub==1.33.0
+transformers==5.0.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+tokenizers==0.22.2
+
+# Audio processing
+numpy==2.4.6
+soundfile==0.14.0
+
+# Phoneme and language processing
+misaki[en]==0.9.4
+espeakng-loader==0.2.4
+phonemizer-fork==3.3.2
+spacy==3.8.18
+num2words==0.5.14
+
+# English language model
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+
+# PyTorch is installed separately in Dockerfile
+# depending on CPU or CUDA configuration

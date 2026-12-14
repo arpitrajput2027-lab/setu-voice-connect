@@ -1,0 +1,88 @@
+certs/
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.cer
+*.crt
+*.pfx
+
+# SSL certificates
+certs/
+
+# AI model weights
+*.onnx
+*.onnx_data
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.gguf
+*.tflite
+
+# Model and application caches
+.cache/
+huggingface_cache/
+model_cache/
+models/
+# Audio files and recordings
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.pcm
+*.m4a
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+temp/
+tmp/
+logs/
+outputs/
+recordings/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Build files
+build/
+dist/
+*.egg-info/
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+.env
+*.key
+__pycache__/
+venv/
+*.wav
+*.mp3
+
+*.safetensors
+*.pt
+z_imp_cmd_.md
+start.bat
+# Include required model inference scripts
+!/models/
+/models/**/*
+!/models/**/
+!/models/**/*.py
