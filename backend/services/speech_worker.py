@@ -45,7 +45,8 @@ async def speech_worker(participant, room_id):
                 async for chunk in process_speech(
                     segment,
                     participant.language,
-                    peer.language
+                    peer.language,
+                    speaker_gender=participant.gender,
                 ):
 
                     # Check whether recipient is still connected

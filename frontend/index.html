@@ -1,26 +1,20 @@
-
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>AI Voice Connect</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Voice Connect</title><link rel="stylesheet" href="call.css">
 </head>
-<body>
-    <h1>AI Voice Connect</h1>
-
-    <input id="room" value="room1" placeholder="Room ID">
-
-    <select id="language">
-        <option value="hi">Hindi</option>
-        <option value="en">English</option>
-    </select>
-
-    <button id="join">Join Call</button>
-    <button id="mute">Mute</button>
-    <button id="end">End Call</button>
-
-    <p id="status">Disconnected</p>
-
-    <script src="app.js?v=3"></script>
-</body>
-</html>
+<body><main>
+<header><b class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></b><strong>AI Voice Connect</strong></header>
+<section>
+<div class="line"><span id="status" role="status">Ready to join</span><time id="timer" hidden>00:00</time></div>
+<form id="setup">
+<h1>Join a call</h1>
+<label>Your name<input id="name" autocomplete="given-name" maxlength="48" required></label>
+<label>Room ID<input id="room" value="room1" pattern="[^/]+" required></label>
+<div class="pair"><label>Your language<select id="language"><option value="hi">Hindi</option><option value="en">English</option></select></label>
+<label>Outgoing voice<select id="gender"><option value="male">Male</option><option value="female">Female</option></select></label></div>
+<button id="join">Join call</button></form>
+<div id="call" hidden><div id="avatar" aria-hidden="true"></div><h1 id="peer"></h1><p id="details"></p>
+<div class="pair"><button id="mute" aria-pressed="false">Mute</button><button id="end">End call</button></div></div>
+</section></main><script src="app.js?v=4"></script></body></html>

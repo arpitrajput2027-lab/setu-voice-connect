@@ -20,22 +20,27 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 async def voice_call(
     ws: WebSocket,
     room_id: str,
-    language: str = "hi"
+    language: str = "hi",
+    name: str = "Guest",
+    gender: str = "male",
+    presence: bool = False,
 ):
 
     await ws.accept()
 
-    if language not in {"hi", "en"}:
-        await ws.close(code=1008)
+    name = name.strip()
+    if (language not in {"hi", "en"} or gender not in {"male", "female"}
+            or not 1 <= len(name) <= 48 or not name.isprintable()):
+        await ws.close(code=1008, reason="Invalid participant details")
         return
 
     participant = Participant(
         websocket=ws,
-        language=language
+        language=language, name=name, gender=gender, presence=presence
     )
 
     if not room_manager.join(room_id, participant):
-        await ws.close(code=1008)
+        await ws.close(code=1008, reason="Room is full")
         return
 
     print(
@@ -47,6 +52,13 @@ async def voice_call(
 )
 
     try:
+        peer = room_manager.get_peer(room_id, participant)
+        await participant.update_peer(peer)
+        if peer:
+            try:
+                await peer.update_peer(participant)
+            except (WebSocketDisconnect, RuntimeError, OSError):
+                pass
 
         while True:
 
@@ -101,9 +113,6 @@ async def voice_call(
     except WebSocketDisconnect:
         pass
 
-    except WebSocketDisconnect:
-        pass
-
     finally:
         worker_task.cancel()
 
@@ -116,6 +125,11 @@ async def voice_call(
             room_id,
             participant
         )
+        for remaining in room_manager.rooms.get(room_id, [])[:]:
+            try:
+                await remaining.update_peer(None)
+            except (WebSocketDisconnect, RuntimeError, OSError):
+                pass
 
         print(
             f"Participant disconnected: "

@@ -1,4 +1,3 @@
-import asyncio
 from time import perf_counter
 
 from backend.clients.stt_client import transcribe_audio
@@ -9,10 +8,14 @@ from backend.clients.tts_client import stream_speech
 async def process_speech(
     audio,
     source_language,
-    target_language
+    target_language,
+    speaker_gender="male",
 ):
 
     start = perf_counter()
+    voices = {"male": "satvik", "female": "charvi"}
+    if target_language not in {"hi", "en"} or speaker_gender not in voices:
+        raise ValueError("Unsupported TTS language or voice gender")
 
     # Stage 1: Speech to text
     text, language = await transcribe_audio(
@@ -46,7 +49,8 @@ async def process_speech(
 
     async for chunk in stream_speech(
         translated,
-        target_language
+        target_language,
+        voice=voices[speaker_gender],
     ):
 
         if first_audio:

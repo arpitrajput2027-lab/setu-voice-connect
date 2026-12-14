@@ -8,14 +8,41 @@ let silentOutput;
 let nextPlaybackTime = 0;
 let muted = false;
 
-const status = document.getElementById("status");
+const el = id => document.getElementById(id);
+const status = el("status");
+let timer;
 
-document.getElementById("join").onclick = async () => {
+function showPeer(peer) {
+    const languageName = code => code === "hi" ? "Hindi" : "English";
+    const name = el("name").value.trim();
+    el("peer").textContent = peer ? peer.name : "Waiting for a participant";
+    el("avatar").textContent = Array.from(peer?.name || name)[0]?.toUpperCase() || "•";
+    el("avatar").classList.toggle("live", Boolean(peer));
+    const lines = [`Room ${el("room").value.trim()}`, `${name} (you) · ${languageName(el("language").value)}`];
+    if (peer) lines.push(`${peer.name} · ${languageName(peer.language)}`);
+    el("details").textContent = lines.join("\n");
+    clearInterval(timer);
+    el("timer").hidden = !peer;
+    el("timer").textContent = "00:00";
+    if (peer) {
+        const start = Date.now();
+        timer = setInterval(() => {
+            const seconds = Math.floor((Date.now() - start) / 1000);
+            el("timer").textContent = [Math.floor(seconds / 60), seconds % 60]
+                .map(value => String(value).padStart(2, "0")).join(":");
+        }, 1000);
+    }
+}
+
+el("setup").onsubmit = async event => {
+    event.preventDefault();
     if (socket || context) return;
 
     try {
+        for (const field of el("setup").elements) field.disabled = true;
+        status.textContent = "Connecting…";
         const room = encodeURIComponent(
-            document.getElementById("room").value
+            el("room").value.trim()
         );
 
         context = new AudioContext({
@@ -41,20 +68,29 @@ document.getElementById("join").onclick = async () => {
         // Get participant's selected language
         const language = document.getElementById("language").value;
 
-// Establish WebSocket with language information
+        const query = new URLSearchParams({language, name: el("name").value.trim(),
+            gender: el("gender").value, presence: "true"});
         socket = new WebSocket(
-    `${protocol}//${location.host}/ws/${room}?language=${encodeURIComponent(language)}`
+            `${protocol}//${location.host}/ws/${room}?${query}`
 );
 
         socket.binaryType = "arraybuffer";
 
         socket.onopen = () => {
             status.textContent = "Connected";
+            el("setup").hidden = true;
+            el("call").hidden = false;
+            showPeer(null);
         };
 
        socket.onmessage = (event) => {
 
     if (!context) return;
+    if (typeof event.data === "string") {
+        const message = JSON.parse(event.data);
+        if (message.type === "peer") showPeer(message.peer);
+        return;
+    }
 
     if (!(event.data instanceof ArrayBuffer)) return;
 
@@ -134,8 +170,10 @@ document.getElementById("join").onclick = async () => {
         recorder.connect(silentOutput);
         silentOutput.connect(context.destination);
 
-        socket.onclose = () => {
+        socket.onclose = event => {
             endCall();
+            if (event.reason || event.code === 1006)
+                status.textContent = event.reason || "Connection lost. Check your network and rejoin.";
         };
 
     } catch (error) {
@@ -146,6 +184,7 @@ document.getElementById("join").onclick = async () => {
 
 document.getElementById("mute").onclick = () => {
     muted = !muted;
+    el("mute").setAttribute("aria-pressed", String(muted));
 
     stream?.getAudioTracks().forEach(track => {
         track.enabled = !muted;
@@ -156,6 +195,12 @@ document.getElementById("mute").onclick = () => {
 };
 
 function endCall() {
+    clearInterval(timer);
+    el("timer").hidden = true;
+    el("call").hidden = true;
+    el("setup").hidden = false;
+    for (const field of el("setup").elements) field.disabled = false;
+    el("mute").setAttribute("aria-pressed", "false");
     if (socket) {
         socket.onclose = null;
         socket.close();

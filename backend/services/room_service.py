@@ -26,6 +26,17 @@ class Participant:
     send_lock: asyncio.Lock = field(
         default_factory=asyncio.Lock
     )
+    name: str = "Guest"
+    gender: str = "male"
+    presence: bool = False
+
+    async def update_peer(self, peer):
+        if self.presence:
+            async with self.send_lock:
+                await self.websocket.send_json({
+                    "type": "peer",
+                    "peer": {"name": peer.name, "language": peer.language} if peer else None,
+                })
 
     async def send_audio(self, audio: bytes):
 
