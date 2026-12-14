@@ -80,7 +80,7 @@ venv/
 *.safetensors
 *.pt
 z_imp_cmd_.md
-start.bat
+
 # Include required model inference scripts
 !/models/
 /models/**/*

@@ -1,0 +1,62 @@
+ .gitignore                                         |  88 [32m++++++[m
+ backend/clients/stt_client.py                      |  36 [32m+++[m
+ backend/clients/translation_client.py              |  23 [32m++[m
+ backend/clients/tts_client.py                      |  41 [32m+++[m
+ backend/core/config.py                             |  31 [32m++[m
+ backend/main.py                                    | 133 [32m++++++++[m
+ backend/main_raw_backup.py                         |  50 [32m+++[m
+ backend/services/pipeline_service.py               |  61 [32m++++[m
+ backend/services/room_service.py                   |  74 [32m+++++[m
+ backend/services/speech_worker.py                  |  80 [32m+++++[m
+ backend/services/stt_service.py                    |  40 [32m+++[m
+ backend/services/vad_service.py                    | 114 [32m+++++++[m
+ backend/stt.py                                     |  20 [32m++[m
+ backend/translator.py                              |  77 [32m+++++[m
+ frontend/app.js                                    | 184 [32m+++++++++++[m
+ frontend/audio-worker.js                           |  27 [32m++[m
+ frontend/index.html                                |  26 [32m++[m
+ .../indictrans2/en-hi/tokenization_indictrans.py   | 251 [32m+++++++++++++++[m
+ models/indictrans2/en-hi/translate.py              | 290 [32m+++++++++++++++++[m
+ .../indictrans2/hi-en/tokenization_indictrans.py   | 251 [32m+++++++++++++++[m
+ models/indictrans2/hi-en/translate.py              | 290 [32m+++++++++++++++++[m
+ models/stt/indic-transcribe-int8/debug_cache.py    |  86 [32m+++++[m
+ models/stt/indic-transcribe-int8/debug_decoder.py  |  81 [32m+++++[m
+ models/stt/indic-transcribe-int8/debug_model.py    |  53 [32m++++[m
+ .../feature_extraction_indic_canary.py             | 150 [32m+++++++++[m
+ models/stt/indic-transcribe-int8/pipeline_onnx.py  | 350 [32m+++++++++++++++++++++[m
+ .../indic-transcribe-int8/test_normalization.py    |  35 [32m+++[m
+ models/stt/indic-transcribe-int8/test_onnx_asr.py  |  17 [32m+[m
+ models/stt/indic-transcribe-int8/transcribe.py     |  99 [32m++++++[m
+ services/stt/main.py                               |  74 [32m+++++[m
+ services/stt/providers/base.py                     |  13 [32m+[m
+ .../stt/providers/indic_transcribe_provider.py     |  76 [32m+++++[m
+ services/stt/providers/whisper_provider.py         |   8 [32m+[m
+ services/stt/registry.py                           |  33 [32m++[m
+ services/translation/main.py                       |  80 [32m+++++[m
+ services/tts/app/__init__.py                       |   0
+ services/tts/app/core/__init__.py                  |   0
+ services/tts/app/core/config.py                    |  27 [32m++[m
+ services/tts/app/core/dependencies.py              |  19 [32m++[m
+ services/tts/app/core/device.py                    |  21 [32m++[m
+ services/tts/app/core/security.py                  |  30 [32m++[m
+ services/tts/app/core/voice_registry.py            |  63 [32m++++[m
+ services/tts/app/main.py                           |  58 [32m++++[m
+ services/tts/app/routes/__init__.py                |   0
+ services/tts/app/routes/voice.py                   | 144 [32m+++++++++[m
+ services/tts/app/schemas/__init__.py               |   0
+ services/tts/app/schemas/voice.py                  |  33 [32m++[m
+ services/tts/app/services/__init__.py              |   0
+ services/tts/app/services/audio_service.py         | 221 [32m+++++++++++++[m
+ services/tts/app/services/text_service.py          | 104 [32m++++++[m
+ services/tts/app/services/tts_service.py           | 154 [32m+++++++++[m
+ services/tts/requirements.txt                      |  33 [32m++[m
+ services/tts/test_stream.py                        |  56 [32m++++[m
+ test_stt.py                                        |  32 [32m++[m
+ test_translation.py                                |  21 [32m++[m
+ test_translation_onnx.py                           |  40 [32m+++[m
+ tests/test_full_pipeline.py                        |  45 [32m+++[m
+ tests/test_indic_transcribe_provider.py            |  49 [32m+++[m
+ tests/test_stt_api.py                              |  26 [32m++[m
+ tests/test_stt_provider.py                         |  27 [32m++[m
+ tests/test_vad.py                                  |  51 [32m+++[m
+ 61 files changed, 4596 insertions(+)
